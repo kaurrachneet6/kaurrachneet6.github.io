@@ -317,7 +317,7 @@ html{scroll-behavior:smooth}
 </div>
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;" id="highlights_and_news"><tbody>
             <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
+            <td style="padding:20px 20px 16px;width:100%;vertical-align:middle">
               <heading>Updates</heading>
             </td>
             </tr>
@@ -401,7 +401,7 @@ html{scroll-behavior:smooth}
      The full list is on publications.html. -->
 <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;" id="publications"><tbody>
 <tr><td style="padding:20px 20px 6px;width:100%;vertical-align:middle"><br>
-  <div class="pubs-head"><heading>Selected Publications</heading></div>
+  <div class="pubs-head" style="margin-bottom:11px"><heading>Selected Publications</heading></div>
   <div class="pubs-sub-row">
   <div class="pubs-sub">Full list on <a href="publications.html">All publications</a> and <a href="https://scholar.google.com/citations?user=yjLgy48AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
     <span class="pubs-key"><i aria-hidden="true"></i>&#9733; Representative work</span>
@@ -1105,7 +1105,7 @@ html{scroll-behavior:smooth}
   .patents .p-mini[src*="3m"]{height:10px;vertical-align:-1px}
 </style>
 <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;" id="patents"><tbody>
-<tr><td style="padding:20px;width:100%;vertical-align:middle"><br><heading>Patents</heading></td></tr>
+<tr><td style="padding:20px 20px 6px;width:100%;vertical-align:middle"><br><heading>Patents</heading></td></tr>
 </tbody></table>
 <div class="patents">
   <ul>
@@ -1543,8 +1543,11 @@ html{scroll-behavior:smooth}
   .sv-group{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b46a8;margin:16px 0 4px}
   .sv-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px;margin:14px 0 2px;font-size:14px;font-weight:600;color:#1a1a2e}
   .sv-group + .sv-sub{margin-top:4px}
-  #service_new td{padding-bottom:10px}
-  #service_new + .sv-wrap > .sv-group:first-child{margin-top:0}
+  /* same 15px gap under every section heading */
+  #service_new td,#collaborations_new td{padding-bottom:15px}
+  #service_new + .sv-wrap > .sv-group:first-child,#collaborations_new + .sv-wrap > .sv-group:first-child{margin-top:0}
+  #service td{padding-bottom:0}
+  #service + table{margin-top:-7px}
   .sv-list{list-style:none;margin:0;padding:0}
   .sv-list li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;column-gap:14px;align-items:baseline;padding:6px 0;border-top:1px solid #f0f0f2}
   .sv-list li:first-child{border-top:0}
