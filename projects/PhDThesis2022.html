@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhD Thesis: Machine Learning for Digital Health | Rachneet Kaur</title>
+  <meta name="description" content="PhD thesis of Rachneet Kaur, University of Illinois Urbana-Champaign, 2022: machine learning on gait, clinical and brain data to detect and track neurological disorders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#1a1a2e;--muted:#5d6273;--line:#ececf0;--blue:#1772d0;--blue-bg:#eef4fb;--gold:#e2c79a;--gold-ink:#8a5a00;--gold-bg:#fbf1dc}
+    html{background:#fff;color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:"Figtree",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;font-size:16.5px}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    [id]{scroll-margin-top:24px}
+
+    /* back link to the homepage */
+    .crumb{max-width:1100px;margin:0 auto;padding:18px 24px 0;font-size:13.5px}
+    .crumb a{color:var(--muted)}
+    .crumb a:hover{color:var(--blue)}
+
+    /* ---------- hero ---------- */
+    .hero{max-width:900px;margin:0 auto;padding:34px 24px 10px;text-align:center}
+    .venue{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+    .chip{font-size:12px;font-weight:600;border-radius:4px;padding:2px 9px;line-height:1.6;white-space:nowrap}
+    .chip.blue{color:var(--blue);background:var(--blue-bg)}
+    .chip.gold{color:var(--gold-ink);background:var(--gold-bg)}
+    .chip.purple{color:#6b46a8;background:#f1ebf8}   /* also presented at */
+    h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,31px);line-height:1.25;letter-spacing:-.3px;margin:0 -80px 18px;color:#1e2a44;text-wrap:balance}
+    @media (max-width:1100px){ h1{margin:0 0 6px} h1 br.wide{display:none} }  /* narrow screens: let the title wrap naturally */
+    .subtitle{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(19px,2.4vw,24px);color:#4a5068;margin:0 0 20px}
+    .authors{font-size:18px;margin:0 0 4px}
+    .authors a{color:var(--blue);margin:0 6px;white-space:nowrap}
+    .authors .me{font-weight:700}
+    .authors span{white-space:nowrap;margin:0 6px}
+    .authors span a{margin:0}
+    .authors sup,.affil sup{font-size:12px;color:var(--muted);margin-left:1px}
+    .affil{font-size:16.5px;color:var(--muted);margin:0 0 12px}
+    .pubvenue{font-size:17.5px;color:#2c3248;margin:0 0 22px;line-height:1.5}
+/* "also presented at" and invited talk: two small labelled lists side by side */
+.venuebox{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:12px auto 0;text-align:left}
+.vb-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a7a5c;margin-bottom:4px}
+.venuebox ul{list-style:none;margin:0;padding:0}
+.venuebox li{position:relative;padding-left:14px;font-size:15px;line-height:1.55;color:var(--muted)}
+.venuebox li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#b9a6d9}
+    .pubvenue .also{font-size:16px;color:var(--muted)}
+    .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+    .btn{display:inline-flex;align-items:center;gap:7px;background:#1f2330;color:#fff;border-radius:999px;padding:8px 16px 8px 13px;font-size:14.5px;font-weight:600}
+    .btn:hover{background:#363b4d;text-decoration:none}
+    .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+    /* teaser */
+    .overview{margin:0 0 34px}
+    .teaser{max-width:900px;margin:30px auto 0;padding:0 24px}
+    .teaser img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+    .cap{font-size:14.5px;color:var(--muted);text-align:center;margin:12px auto 0;max-width:820px;line-height:1.5}
+    .cap b{color:var(--ink)}
+
+    /* key numbers */
+    .stats{max-width:900px;margin:34px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px 8px 12px;background:linear-gradient(180deg,#fff,#fafbfd)}
+    .stat b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.05;color:#1e2a44}
+    .stat span{display:block;font-size:13px;color:var(--muted);margin-top:5px;line-height:1.35}
+
+    /* ---------- body: sticky contents + sections ---------- */
+    /* reading column centred on the page (under the title); the contents box sits in the left margin */
+    .layout{margin:40px auto 0;padding:0 24px 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,820px) minmax(0,1fr);gap:36px}
+    .toc{grid-column:1;justify-self:end;width:170px;position:sticky;top:24px;align-self:start;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:12px 6px 10px}
+    .toc .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a9aa8;padding:0 10px 6px}
+    .toc a{display:block;color:var(--muted);padding:4px 10px;border-radius:6px;border-left:2px solid transparent}
+    .toc a.sub{padding-left:22px;font-size:12.5px;color:#8a8e9c}
+    .toc a:hover{background:#f6f7f9;text-decoration:none;color:var(--ink)}
+    .toc a.on{color:var(--blue);background:var(--blue-bg);border-left-color:var(--blue)}
+    main{grid-column:2;min-width:0;max-width:820px}
+    section{margin-bottom:46px}
+    h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;color:#1e2a44;margin:0 0 14px;padding-bottom:5px;border-bottom:2px solid var(--gold);display:inline-block;line-height:1.2}
+    h3{font-size:18px;font-weight:700;margin:28px 0 8px;color:#1e2a44}
+    h3 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:13px;margin-right:8px;vertical-align:1px}
+    p{margin:0 0 12px}
+    .abstract{text-align:left;hyphens:manual}
+    figure{margin:14px 0 6px}
+    figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+    figure figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+    ul.tight{margin:0 0 12px;padding-left:22px}
+    ul.tight li{margin:3px 0}
+
+    /* figure beside text, and two figures side by side */
+    .side-fig{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+    .side-fig figure{margin-top:4px}
+    .two-fig{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+    @media (max-width:700px){ .side-fig,.two-fig{grid-template-columns:1fr} }
+
+    /* soft highlighter for the key phrases, so a quick read still gets the story */
+    mark{color:#1a1a2e;font-weight:500;padding:.05em .28em;margin:0 -.12em;border-radius:.5em .25em;
+      -webkit-box-decoration-break:clone;box-decoration-break:clone;
+      background:linear-gradient(104deg,rgba(255,214,102,0) .9%,rgba(255,214,102,.55) 2.4%,rgba(255,221,128,.38) 6%,rgba(255,221,128,.22) 93%,rgba(255,214,102,.5) 96%,rgba(255,214,102,0) 98%),
+                 linear-gradient(183deg,rgba(255,221,128,0) 0%,rgba(255,221,128,.28) 8%,rgba(255,221,128,0) 15%)}
+    figcaption mark{color:#3d4152}
+
+    /* core contributions */
+    .contrib{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contrib li{border:1px solid var(--line);border-radius:10px;padding:14px 16px 13px;background:linear-gradient(180deg,#fff,#fafbfd);font-size:15px;line-height:1.5}
+    .contrib b{display:block;font-size:15.5px;color:#1e2a44;margin-bottom:3px}
+    .contrib .k{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:700;margin-right:7px;vertical-align:1px}
+    @media (max-width:700px){ .contrib{grid-template-columns:1fr} }
+
+    /* results takeaways and the full-tables drop-down */
+    ul.takeaways{margin:4px 0 16px;padding-left:20px}
+    ul.takeaways li{margin:5px 0}
+    details.fulltables{margin:4px 0 16px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+    details.fulltables summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--blue)}
+    details.fulltables[open] summary{margin-bottom:6px}
+    details.fulltables figure img{border:0;border-radius:0}
+
+    /* results table */
+    table.res{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+    table.res th,table.res td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    table.res th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a8e9c;font-weight:600;border-bottom:2px solid var(--line)}
+    table.res td.num{font-weight:700;white-space:nowrap;color:#1e2a44}
+    table.res td small{display:block;color:var(--muted);font-size:13px}
+    .res th small{display:block;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:2px}
+
+    /* press */
+    .press{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+    .press img{width:100%;border-radius:8px;display:block}
+    .press .credit{font-size:12.5px;color:#999;margin-top:6px}
+    .press ul{list-style:none;margin:0;padding:0}
+    .press li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+    .press li:first-child{border-top:0;padding-top:0}
+    .press li span{display:block;font-size:13px;color:var(--muted)}
+
+    /* bibtex */
+    .bib{position:relative;background:#f7f8fa;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto;color:#333}
+    .bibpop{max-width:740px;margin:16px auto 0;text-align:left}
+    .bibpop .bib{box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+    .btn[aria-expanded="true"]{background:#363b4d}
+    .copy{position:absolute;top:8px;right:8px;font:600 12px "Figtree",sans-serif;border:1px solid #d5e3f3;background:#fff;color:var(--blue);border-radius:5px;padding:4px 9px;cursor:pointer}
+    .copy:hover{background:var(--blue-bg)}
+
+    footer{border-top:1px solid var(--line);text-align:center;font-size:13px;color:#999;padding:22px 24px 30px}
+
+    @media (max-width:1300px){ .toc{display:none} .layout{grid-template-columns:minmax(0,1fr) minmax(0,820px) minmax(0,1fr);gap:0} }  /* no room for the contents box beside the text */
+    @media (max-width:860px){
+      .layout{grid-template-columns:1fr;gap:0}
+      main{grid-column:1}
+      .toc{display:none}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .press{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<div class="crumb"><a href="../index.html">&larr; Rachneet Kaur</a> &nbsp;/&nbsp; <a href="../publications.html">Publications</a></div>
+
+<header class="hero">
+  <div class="venue">
+    <span class="chip blue">PhD Thesis 2022</span>
+  </div>
+  <h1>Machine Learning for Digital Health:<br class="wide"> Transforming Clinical Data into Knowledge</h1>
+  <p class="authors">
+    <span><a class="me" href="../index.html">Rachneet Kaur</a></span>
+  </p>
+  <p class="affil">Doctoral committee: <a href="https://ise.illinois.edu/directory/profile/r-sowers" target="_blank" rel="noopener">Richard Sowers</a> (Chair), Carolyn L. Beck, Thenkurussi Kesavadas, <a href="https://mfp.hk.illinois.edu/" target="_blank" rel="noopener">Manuel E. Hernandez</a></p>
+  <div class="pubvenue">
+    <div><i>Doctor of Philosophy in Industrial Engineering</i>, University of Illinois Urbana-Champaign, 2022</div>
+  </div>
+  <div class="btns">
+    <a class="btn" href="https://www.ideals.illinois.edu/items/126753" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>Thesis</a>
+    <a class="btn" href="https://drive.google.com/file/d/1jMopEiqHA7FCgEj4exm063d0RToROzfC/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>Slides</a>
+    <a class="btn" href="#bibtex" id="bibbtn" aria-expanded="false" aria-controls="bibpop"><svg viewBox="0 0 24 24"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/></svg>BibTeX</a>
+  </div>
+  <div class="bibpop" id="bibpop" hidden><div class="bib"><button class="copy" type="button">Copy</button><code></code></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div class="t">Contents</div>
+    <a href="#abstract">Abstract</a>
+    <a href="#contributions">Contributions</a>
+    <a href="#method">Research areas</a>
+    <a class="sub" href="#gait">Gait and diagnosis</a>
+    <a class="sub" href="#progression">Disease progression</a>
+    <a class="sub" href="#vr">Virtual reality and anxiety</a>
+    <a href="#results">Results</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+
+  <main>
+    <figure class="overview"><img src="phdthesis2022/fig3.jpg" alt="Gait features: spatial features such as stride width and length, temporal features such as stance and swing time, and kinetic features such as forces" loading="eager">
+        <figcaption><b>Fig. 4.3. What walking can tell us.</b> Gait features in <mark>space</mark> (left), <mark>time</mark> (middle) and <mark>force</mark> (right), used in the thesis to recognize multiple sclerosis.</figcaption></figure>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract">Promoting well being and healthy aging in older adults is becoming increasingly crucial to advance towards a better quality of life. In an effort towards the same, we propose some current and novel approaches to the study of neurological disorders in this thesis. Broadly, we attempt to address recurring problems in neurological disorders, namely <mark>early-stage disease diagnosis and progression prediction</mark>. Diagnosing neurological conditions is difficult, especially in the early stages, many individuals go undiagnosed partly due to the complex heterogeneity in disease progression. Thus, we study the integration of artificial intelligence (AI) and health data that we believe may provide a viable patient-centric approach to <mark>aid clinicians in designing novel AI-based disease prediction strategies and monitoring disease progression</mark>. Our ultimate objective is to facilitate the future developments of AI in digital healthcare.</p>
+      <p class="abstract">This work proposes new data-driven machine learning-based solutions utilizing <mark>health data from multiple modalities</mark>, such as gait (e.g., spatiotemporal gait metrics, acceleration, ground reaction forces), cognitive, functional, and longitudinal clinical assessments, and neural responses measured via electrophysiological (e.g., electromyography (EMG), electrocardiography (ECG)) signals, to improve early disease prediction and progression in neurological movement disorders. We measure our ability to use these signals to classify disability and predict progression of cognitive and motor changes in persons with neuromuscular disorders. This thesis is a multidisciplinary effort that involves novel combinations of sensors, vision, machine learning, biomechanics, and dynamical analyses to better characterize neurological disorders. These studies on the integration of AI and health data may provide a viable patient-centric approach to aid clinicians in designing novel AI-based disease prediction strategies and monitoring disease progression. This may help providers to individualize treatment plans and design improved clinical trials; thus, help reduce the skyrocketing healthcare costs in the future.</p>
+      <p class="abstract">The focus of this dissertation is on the following three areas under the broad umbrella of AI for digital healthcare: 1) <mark>Gait analysis for differentiation of neurological disorders</mark>, where we focus on disease diagnosis and study gait data-driven methodologies for an automated quantification of neurological gait disorders, such as multiple sclerosis and Parkinson&rsquo;s disease, 2) <mark>Clinical data analysis for prediction of disease progression</mark>, where we focus on early-stage disease progression prediction and propose machine learning models to identify etiological disease subtypes and study trajectory progression in Alzheimer&rsquo;s disease, and 3) <mark>Virtual reality for analysing neural responses to anxiety</mark>, where we examine the potential of virtual reality neurorehabilitation for ameliorating fall-related anxiety in adults.</p>
+    </section>
+
+    <section id="contributions">
+      <h2>Core contributions</h2>
+      <ul class="contrib">
+        <li><b><span class="k">1</span>Multiple sclerosis from footsteps</b>Machine learning on how people place and time their steps, adjusted for body size and age.</li>
+        <li><b><span class="k">2</span>Many strides together</b>Deep learning over several strides in a row improves on looking at one stride at a time.</li>
+        <li><b><span class="k">3</span>Cameras instead of a lab</b>Two ordinary cameras and deep learning recognize multiple sclerosis and Parkinson&rsquo;s gait.</li>
+        <li><b><span class="k">4</span>Balance from wearables</b>Motion sensors on the hip and knee find older adults with balance problems.</li>
+        <li><b><span class="k">5</span>Alzheimer&rsquo;s progression</b>Three subtypes with slow, moderate and fast decline, predicted years ahead.</li>
+        <li><b><span class="k">6</span>Anxiety in virtual reality</b>Brain and heart signals show when a virtual height makes people anxious.</li>
+      </ul>
+    </section>
+
+    <section id="method">
+      <h2>Research areas</h2>
+
+      <h3 id="gait"><span class="n">1</span>Gait and diagnosis</h3>
+      <p><b>Can the way someone walks reveal a neurological disorder?</b> People with multiple sclerosis, people with Parkinson&rsquo;s and healthy older adults walk on a treadmill, with and without talking. Models learn from <mark>footsteps and forces</mark>, from <mark>video</mark> and from <mark>wearable sensors</mark>. Most are tested on two things that matter in a clinic: a <mark>new walking task</mark> and <mark>new people</mark>.</p>
+      <figure><img src="phdthesis2022/fig2.jpg" alt="Pipeline for video-based gait analysis: data collection, pose estimation, stride features and prediction models" loading="lazy">
+        <figcaption><b>Fig. 3.2. Gait from video.</b> Front and side cameras film the legs, body points are found in each frame and combined in <mark>3D</mark>, and a model predicts healthy, multiple sclerosis or Parkinson&rsquo;s gait.</figcaption></figure>
+
+      <h3 id="progression"><span class="n">2</span>Disease progression</h3>
+      <p><b>How fast will Alzheimer&rsquo;s progress?</b> From clinical records, unsupervised learning finds <mark>three groups with slow, moderate and fast progression</mark>. A second model then predicts a person&rsquo;s group from their <mark>first year of data</mark>. An <a href="https://share.streamlit.io/kaurrachneet6/mlforadni/main" target="_blank" rel="noopener">interactive website</a> lets clinical researchers try it.</p>
+      <figure><img src="phdthesis2022/fig4.jpg" alt="Scatter plots of memory decline against cognitive decline at 24 and 48 months, colored by model group and by original diagnosis" loading="lazy">
+        <figcaption><b>Fig. 6.3. Alzheimer&rsquo;s progression</b> after 24 months (a) and 48 months (b). In each pair, the left plot shows the <mark>slow, moderate and fast groups found by the model</mark>, and the right one the original diagnoses.</figcaption></figure>
+
+      <h3 id="vr"><span class="n">3</span>Virtual reality and anxiety</h3>
+      <p><b>Can we measure, and one day reduce, the fear of falling?</b> People balance and reach for targets at virtual heights while we record their <mark>brain and heart signals</mark>. We classify low and high anxiety, and train a network to <mark>pick out real brain signals from noise</mark> automatically.</p>
+      <figure><img src="phdthesis2022/fig5.jpg" alt="A person with VR headset and sensors leans forward on a force plate; the VR view shows a target and a cursor" loading="lazy">
+        <figcaption><b>Fig. 7.2. Leaning at a virtual height.</b> A person moves a cursor to a target by <mark>leaning</mark>, while sensors record brain, heart and muscle activity.</figcaption></figure>
+      <figure><img src="phdthesis2022/fig1.jpg" alt="A person walks on a treadmill in VR; EEG gives an anxiety signal that changes the depth of the virtual cliffs" loading="lazy">
+        <figcaption><b>Fig. 1.5. Closing the loop.</b> The virtual cliffs become <mark>deeper or shallower</mark> in response to the walker&rsquo;s brain signals.</figcaption></figure>
+
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <ul class="takeaways">
+        <li><mark>Seven studies, three areas:</mark> each chapter below links to its own page.</li>
+        <li><mark>Strong on new tasks:</mark> models trained on walking still work when people walk and talk.</li>
+        <li><mark>New people are harder:</mark> accuracy is about 80% there, so larger and more varied groups are the next step.</li>
+      </ul>
+      <table class="res">
+        <thead><tr><th>Study</th><th>Data</th><th>Best result</th></tr></thead>
+        <tbody>
+          <tr><td><a href="TBME2020.html">Multiple sclerosis from footsteps</a><br><small>Chapter 2</small></td><td>20 people with MS, 20 healthy</td><td><b>94.3%</b> on a new task, <b>80%</b> on new people</td></tr>
+          <tr><td><a href="JBHI2022.html">MS and Parkinson&rsquo;s from video</a><br><small>Chapter 3</small></td><td>33 people, front and side video</td><td><b>100%</b> on a new task, <b>78.1%</b> on new people</td></tr>
+          <tr><td><a href="TBME2023.html">MS from several strides</a><br><small>Chapter 4</small></td><td>20 people with MS, 20 healthy</td><td><b>100%</b> on a new task, <b>82.9%</b> on new people</td></tr>
+          <tr><td><a href="accelerometer_balance.html">Balance from wearables</a><br><small>Chapter 5</small></td><td>21 older women</td><td><b>91.5%</b> accuracy</td></tr>
+          <tr><td><a href="ADNI2020.html">Alzheimer&rsquo;s progression</a><br><small>Chapter 6</small></td><td>Clinical records (ADNI)</td><td>AUC <b>0.96</b>, <b>0.81</b> and <b>0.98</b> for slow, moderate and fast</td></tr>
+          <tr><td><a href="anxiety_leaning_task.html">Anxiety while leaning in VR</a><br><small>Chapter 7</small></td><td>10 young adults</td><td>F1 <b>0.83</b> from two EEG channels</td></tr>
+          <tr><td><a href="ICdetection.html">Finding brain signals in EEG</a><br><small>Chapter 8</small></td><td>1,432 labeled EEG images</td><td><b>89.2%</b> accuracy</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:14px;color:var(--muted)">Accuracy is per person in chapters 2 to 4. Alzheimer&rsquo;s results are for predictions at four years. All numbers are from the thesis.</p>
+      <p>Code: <a href="https://github.com/kaurrachneet6/GML4MS" target="_blank" rel="noopener">footsteps</a>, <a href="https://github.com/kaurrachneet6/VGA4MS" target="_blank" rel="noopener">video</a>, <a href="https://github.com/kaurrachneet6/DeepMS2G" target="_blank" rel="noopener">several strides</a>, <a href="https://github.com/kaurrachneet6/MLforADNI" target="_blank" rel="noopener">Alzheimer&rsquo;s</a> and <a href="https://github.com/kaurrachneet6/EEG-analysis-in-virtual-reality" target="_blank" rel="noopener">EEG in virtual reality</a>.</p>
+    </section>
+
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <div class="bib"><button class="copy" type="button">Copy</button><code id="bibtext">@phdthesis{kaur2022machine,
+  title  = {Machine Learning for Digital Health:
+            Transforming Clinical Data into Knowledge},
+  author = {Kaur, Rachneet},
+  school = {University of Illinois Urbana-Champaign},
+  year   = {2022},
+  url    = {https://www.ideals.illinois.edu/items/126753}
+}</code></div>
+    </section>
+  </main>
+</div>
+
+<footer><a href="../index.html">Home</a> &middot; <a href="../publications.html">All publications</a><br><span style="font-size:12px">Figures from the thesis. Page design inspired by <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.</span></footer>
+
+<script>
+/* copy BibTeX (both the pop-up panel and the BibTeX section) */
+var bibText = document.getElementById("bibtext").textContent;
+document.querySelector("#bibpop code").textContent = bibText;
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(bibText).then(function () {
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+});
+/* the BibTeX button opens the citation right under the buttons instead of jumping to the bottom */
+(function () {
+  var btn = document.getElementById("bibbtn"), pop = document.getElementById("bibpop");
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    var open = pop.hidden; pop.hidden = !open; btn.setAttribute("aria-expanded", open);
+  });
+})();
+/* highlight the section in view in the contents */
+(function () {
+  var links = [].slice.call(document.querySelectorAll(".toc a"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function f() {
+    var y = window.scrollY + 120, i = 0;
+    secs.forEach(function (s, k) { if (s && s.offsetTop <= y) i = k; });
+    links.forEach(function (a, k) { a.classList.toggle("on", k === i); });
+  }
+  window.addEventListener("scroll", f, { passive: true }); f();
+})();
+</script>
+</body>
+</html>

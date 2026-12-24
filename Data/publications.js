@@ -154,7 +154,8 @@ window.PUBLICATIONS = [
     title: "Tai Chi Expertise Classification in Older Adults Using Wrist Wearables and Machine Learning",
     authors: "Yang Hu, Mengyue Huang, Jonathan Cerna, Rachneet Kaur, Manuel E Hernandez",
     venue: "MDPI",
-    links: [["PDF", "https://www.mdpi.com/1424-8220/24/15/4955"]]
+    links: [["PDF", "https://www.mdpi.com/1424-8220/24/15/4955"],
+            ["Webpage", "projects/TaiChi_Sensors2024.html"]]
   },
   {
     year: 2024, type: "preprint", tag: "arXiv 2024",
@@ -257,6 +258,7 @@ window.PUBLICATIONS = [
     venue: "45th Annual International Conference of the IEEE Engineering in Medicine & Biology Society",
     badges: ["Oral"],
     links: [["PDF", "https://pubmed.ncbi.nlm.nih.gov/38083387/"],
+            ["Webpage", "projects/PDGrading_EMBC2023.html"],
             ["Slides", "https://docs.google.com/presentation/d/1b1gyDXGkkAGcOptofvoH2r17SeAGsri_/edit?usp=sharing"]]
   },
   {
@@ -293,6 +295,7 @@ window.PUBLICATIONS = [
     authors: "Rachneet Kaur",
     venue: "PhD Thesis, University of Illinois at Urbana-Champaign, Dec 2022. Committee: Richard B. Sowers, Carolyn L. Beck, Thenkurussi Kesavadas, Manuel E. Hernandez",
     links: [["PDF", "https://www.ideals.illinois.edu/items/126753"],
+            ["Webpage", "projects/PhDThesis2022.html"],
             ["Slides", "https://drive.google.com/file/d/1jMopEiqHA7FCgEj4exm063d0RToROzfC/view?usp=sharing"]]
   },
 
