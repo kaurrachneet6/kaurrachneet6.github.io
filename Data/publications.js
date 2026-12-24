@@ -240,7 +240,8 @@ window.PUBLICATIONS = [
     title: "A Deep Learning Approach for Automatic and Objective Grading of the Motor Impairment Severity in Parkinson's Disease for Use in Tele-Assessments",
     authors: "Mehar Singh, Prithvi Prakash, Rachneet Kaur, Richard Sowers, James Robert Brašić, Manuel Enrique Hernandez",
     venue: "MDPI",
-    links: [["PDF", "https://www.mdpi.com/1424-8220/23/21/9004"]],
+    links: [["PDF", "https://www.mdpi.com/1424-8220/23/21/9004"],
+            ["Webpage", "projects/PDGrading_Sensors2023.html"]],
     media: [{ t: "Wearable sensors for Parkinson's can improve with machine learning, data from healthy adults",
               s: [["Illinois News Bureau", "https://news.illinois.edu/view/6367/1109984968"],
                   ["Carle Illinois College of Medicine", "https://medicine.illinois.edu/news/wearable-sensors-for-parkinsons-can-improve-with-machine-learning-data-from-healthy-adults"],
@@ -348,7 +349,8 @@ window.PUBLICATIONS = [
     title: "Feasibility of VR Technology in Eliciting State Anxiety Changes While Walking in Older Women",
     authors: "Liran Ziegelman, Abdulrahman Alkurdi, Yang Hu, Alka Bishnoi, Rachneet Kaur, Richard Sowers, Elizabeth T Hsiao-Wecksler, Manuel E Hernandez",
     venue: "43rd Annual International Conference of the IEEE Engineering in Medicine & Biology Society",
-    links: [["PDF", "https://ieeexplore.ieee.org/abstract/document/9630542"]]
+    links: [["PDF", "https://ieeexplore.ieee.org/abstract/document/9630542"],
+            ["Webpage", "projects/VRAnxiety_EMBC2021.html"]]
   },
 
   /* ---------------- 2020 ---------------- */
@@ -419,6 +421,7 @@ window.PUBLICATIONS = [
     venue: "41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society",
     badges: ["Oral"],
     links: [["PDF", "https://ieeexplore.ieee.org/abstract/document/8857604"],
+            ["Webpage", "projects/MSGait_EMBC2019.html"],
             ["BibTeX", "Data/MS_EMBC2019.bib"]]
   },
   {
@@ -427,6 +430,7 @@ window.PUBLICATIONS = [
     authors: "Rachneet Kaur, Rongyi Sun, Liran Ziegelman, Richard Sowers, Manuel E Hernandez",
     venue: "41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society",
     links: [["PDF", "https://ieeexplore.ieee.org/abstract/document/8857647"],
+            ["Webpage", "projects/VRHeight_EMBC2019.html"],
             ["BibTeX", "Data/VR_EMBC2019.bib"]]
   },
   {
@@ -446,6 +450,7 @@ window.PUBLICATIONS = [
     badges: ["Illinois Geometry Lab Research Award", "Grace Hopper 2018", "INFORMS 2017", "BMES 2017"],
     notes: ["Also presented at Grace Hopper Celebration (GHC), 2018, INFORMS Annual Meeting, 2017 and the Biomedical Engineering Society (BMES) Annual Meeting, 2017"],
     links: [["PDF", "https://ieeexplore.ieee.org/abstract/document/8512246"],
+            ["Webpage", "projects/VisualCliffs_EMBC2018.html"],
             ["Video", "https://www.youtube.com/watch?v=aa0kkjqf7ww"],
             ["BibTeX", "Data/VirtualRealityVisualCliffsMovementDisorders_EMBC2018.bib"]],
     media: [{ t: "Mind-Reading Robots: ISE professors leap into the world of brain-computer interfaces",
