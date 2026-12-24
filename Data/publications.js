@@ -116,7 +116,8 @@ window.PUBLICATIONS = [
     title: "Creating a Causally Grounded Rating Method for Assessing the Robustness of AI Models for Time-Series Forecasting",
     authors: "Kausik Lakkaraju, Rachneet Kaur, Parisa Zehtabi, Sunandita Patra, Siva Likitha Valluru, Zhen Zeng, Biplav Srivastava, Marco Valtorta",
     venue: "Preprint, under review",
-    links: [["arXiv", "https://arxiv.org/abs/2502.12226"]]
+    links: [["arXiv", "https://arxiv.org/abs/2502.12226"],
+            ["Webpage", "projects/CAUSALRATING2025.html"]]
   },
 
   /* ---------------- 2024 ---------------- */
@@ -160,7 +161,8 @@ window.PUBLICATIONS = [
     title: "Rating Multi-Modal Time-Series Forecasting Models (MM-TSFM) for Robustness Through a Causal Lens",
     authors: "Kausik Lakkaraju, Rachneet Kaur, Zhen Zeng, Parisa Zehtabi, Sunandita Patra, Biplav Srivastava, Marco Valtorta",
     venue: "Preprint, under review",
-    links: [["arXiv", "https://arxiv.org/abs/2406.12908"]]
+    links: [["arXiv", "https://arxiv.org/abs/2406.12908"],
+            ["Webpage", "projects/MMTSFM2024.html"]]
   },
 
   /* ---------------- 2023 ---------------- */
@@ -261,7 +263,8 @@ window.PUBLICATIONS = [
     title: "Financial Time Series Forecasting using CNN and Transformer",
     authors: "Zhen Zeng, Rachneet Kaur, Suchetha Siddagangappa, Saba Rahimi, Tucker Balch, Manuela Veloso",
     venue: "37th AAAI Conference on Artificial Intelligence, Bridge on AI for Financial Services",
-    links: [["PDF", "https://arxiv.org/abs/2304.04912"]]
+    links: [["PDF", "https://arxiv.org/abs/2304.04912"],
+            ["Webpage", "projects/CTTS2023.html"]]
   },
 
   /* ---------------- 2022 ---------------- */

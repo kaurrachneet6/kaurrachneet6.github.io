@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rating Multi-Modal Forecasting Models | Rachneet Kaur</title>
+  <meta name="description" content="A causal method for rating how robust multi-modal time-series forecasting models are to noisy, wrong or biased inputs, tested on stock prices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#1a1a2e;--muted:#5d6273;--line:#ececf0;--blue:#1772d0;--blue-bg:#eef4fb;--gold:#e2c79a;--gold-ink:#8a5a00;--gold-bg:#fbf1dc}
+    html{background:#fff;color-scheme:light;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:"Figtree",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;font-size:16.5px}
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    [id]{scroll-margin-top:24px}
+
+    /* back link to the homepage */
+    .crumb{max-width:1100px;margin:0 auto;padding:18px 24px 0;font-size:13.5px}
+    .crumb a{color:var(--muted)}
+    .crumb a:hover{color:var(--blue)}
+
+    /* ---------- hero ---------- */
+    .hero{max-width:900px;margin:0 auto;padding:34px 24px 10px;text-align:center}
+    .venue{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+    .chip{font-size:12px;font-weight:600;border-radius:4px;padding:2px 9px;line-height:1.6;white-space:nowrap}
+    .chip.blue{color:var(--blue);background:var(--blue-bg)}
+    .chip.gold{color:var(--gold-ink);background:var(--gold-bg)}
+    .chip.purple{color:#6b46a8;background:#f1ebf8}   /* also presented at */
+    h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(24px,2.6vw,31px);line-height:1.25;letter-spacing:-.3px;margin:0 -80px 18px;color:#1e2a44;text-wrap:balance}
+    @media (max-width:1100px){ h1{margin:0 0 6px} h1 br.wide{display:none} }  /* narrow screens: let the title wrap naturally */
+    .subtitle{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(19px,2.4vw,24px);color:#4a5068;margin:0 0 20px}
+    .authors{font-size:18px;margin:0 0 4px}
+    .authors a{color:var(--blue);margin:0 6px;white-space:nowrap}
+    .authors .me{font-weight:700}
+    .authors span{white-space:nowrap;margin:0 6px}
+    .authors span a{margin:0}
+    .authors sup,.affil sup{font-size:12px;color:var(--muted);margin-left:1px}
+    .affil{font-size:16.5px;color:var(--muted);margin:0 0 12px}
+    .pubvenue{font-size:17.5px;color:#2c3248;margin:0 0 22px;line-height:1.5}
+/* "also presented at" and invited talk: two small labelled lists side by side */
+.venuebox{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin:12px auto 0;text-align:left}
+.vb-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8a7a5c;margin-bottom:4px}
+.venuebox ul{list-style:none;margin:0;padding:0}
+.venuebox li{position:relative;padding-left:14px;font-size:15px;line-height:1.55;color:var(--muted)}
+.venuebox li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#b9a6d9}
+    .pubvenue .also{font-size:16px;color:var(--muted)}
+    .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+    .btn{display:inline-flex;align-items:center;gap:7px;background:#1f2330;color:#fff;border-radius:999px;padding:8px 16px 8px 13px;font-size:14.5px;font-weight:600}
+    .btn:hover{background:#363b4d;text-decoration:none}
+    .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+    /* teaser */
+    .overview{margin:0 0 34px}
+    .teaser{max-width:900px;margin:30px auto 0;padding:0 24px}
+    .teaser img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+    .cap{font-size:14.5px;color:var(--muted);text-align:center;margin:12px auto 0;max-width:820px;line-height:1.5}
+    .cap b{color:var(--ink)}
+
+    /* key numbers */
+    .stats{max-width:900px;margin:34px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px 8px 12px;background:linear-gradient(180deg,#fff,#fafbfd)}
+    .stat b{display:block;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:30px;line-height:1.05;color:#1e2a44}
+    .stat span{display:block;font-size:13px;color:var(--muted);margin-top:5px;line-height:1.35}
+
+    /* ---------- body: sticky contents + sections ---------- */
+    /* reading column centred on the page (under the title); the contents box sits in the left margin */
+    .layout{margin:40px auto 0;padding:0 24px 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,820px) minmax(0,1fr);gap:36px}
+    .toc{grid-column:1;justify-self:end;width:170px;position:sticky;top:24px;align-self:start;font-size:13.5px;border:1px solid var(--line);border-radius:10px;padding:12px 6px 10px}
+    .toc .t{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a9aa8;padding:0 10px 6px}
+    .toc a{display:block;color:var(--muted);padding:4px 10px;border-radius:6px;border-left:2px solid transparent}
+    .toc a.sub{padding-left:22px;font-size:12.5px;color:#8a8e9c}
+    .toc a:hover{background:#f6f7f9;text-decoration:none;color:var(--ink)}
+    .toc a.on{color:var(--blue);background:var(--blue-bg);border-left-color:var(--blue)}
+    main{grid-column:2;min-width:0;max-width:820px}
+    section{margin-bottom:46px}
+    h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:28px;color:#1e2a44;margin:0 0 14px;padding-bottom:5px;border-bottom:2px solid var(--gold);display:inline-block;line-height:1.2}
+    h3{font-size:18px;font-weight:700;margin:28px 0 8px;color:#1e2a44}
+    h3 .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:13px;margin-right:8px;vertical-align:1px}
+    p{margin:0 0 12px}
+    .abstract{text-align:left;hyphens:manual}
+    figure{margin:14px 0 6px}
+    figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+    figure figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.5}
+    ul.tight{margin:0 0 12px;padding-left:22px}
+    ul.tight li{margin:3px 0}
+
+    /* figure beside text, and two figures side by side */
+    .side-fig{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+    .side-fig figure{margin-top:4px}
+    .two-fig{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+    @media (max-width:700px){ .side-fig,.two-fig{grid-template-columns:1fr} }
+
+    /* soft highlighter for the key phrases, so a quick read still gets the story */
+    mark{color:#1a1a2e;font-weight:500;padding:.05em .28em;margin:0 -.12em;border-radius:.5em .25em;
+      -webkit-box-decoration-break:clone;box-decoration-break:clone;
+      background:linear-gradient(104deg,rgba(255,214,102,0) .9%,rgba(255,214,102,.55) 2.4%,rgba(255,221,128,.38) 6%,rgba(255,221,128,.22) 93%,rgba(255,214,102,.5) 96%,rgba(255,214,102,0) 98%),
+                 linear-gradient(183deg,rgba(255,221,128,0) 0%,rgba(255,221,128,.28) 8%,rgba(255,221,128,0) 15%)}
+    figcaption mark{color:#3d4152}
+
+    /* core contributions */
+    .contrib{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contrib li{border:1px solid var(--line);border-radius:10px;padding:14px 16px 13px;background:linear-gradient(180deg,#fff,#fafbfd);font-size:15px;line-height:1.5}
+    .contrib b{display:block;font-size:15.5px;color:#1e2a44;margin-bottom:3px}
+    .contrib .k{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:700;margin-right:7px;vertical-align:1px}
+    @media (max-width:700px){ .contrib{grid-template-columns:1fr} }
+
+    /* results takeaways and the full-tables drop-down */
+    ul.takeaways{margin:4px 0 16px;padding-left:20px}
+    ul.takeaways li{margin:5px 0}
+    details.fulltables{margin:4px 0 16px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+    details.fulltables summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--blue)}
+    details.fulltables[open] summary{margin-bottom:6px}
+    details.fulltables figure img{border:0;border-radius:0}
+
+    /* results table */
+    table.res{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+    table.res th,table.res td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    table.res th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a8e9c;font-weight:600;border-bottom:2px solid var(--line)}
+    table.res td.num{font-weight:700;white-space:nowrap;color:#1e2a44}
+    table.res td small{display:block;color:var(--muted);font-size:13px}
+    .res th small{display:block;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:2px}
+
+    /* press */
+    .press{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+    .press img{width:100%;border-radius:8px;display:block}
+    .press .credit{font-size:12.5px;color:#999;margin-top:6px}
+    .press ul{list-style:none;margin:0;padding:0}
+    .press li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+    .press li:first-child{border-top:0;padding-top:0}
+    .press li span{display:block;font-size:13px;color:var(--muted)}
+
+    /* bibtex */
+    .bib{position:relative;background:#f7f8fa;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto;color:#333}
+    .bibpop{max-width:740px;margin:16px auto 0;text-align:left}
+    .bibpop .bib{box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+    .btn[aria-expanded="true"]{background:#363b4d}
+    .copy{position:absolute;top:8px;right:8px;font:600 12px "Figtree",sans-serif;border:1px solid #d5e3f3;background:#fff;color:var(--blue);border-radius:5px;padding:4px 9px;cursor:pointer}
+    .copy:hover{background:var(--blue-bg)}
+
+    footer{border-top:1px solid var(--line);text-align:center;font-size:13px;color:#999;padding:22px 24px 30px}
+
+    @media (max-width:1300px){ .toc{display:none} .layout{grid-template-columns:minmax(0,1fr) minmax(0,820px) minmax(0,1fr);gap:0} }  /* no room for the contents box beside the text */
+    @media (max-width:860px){
+      .layout{grid-template-columns:1fr;gap:0}
+      main{grid-column:1}
+      .toc{display:none}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .press{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<div class="crumb"><a href="../index.html">&larr; Rachneet Kaur</a> &nbsp;/&nbsp; <a href="../publications.html">Publications</a></div>
+
+<header class="hero">
+  <div class="venue">
+    <span class="chip blue">arXiv 2024</span>
+  </div>
+  <h1>Rating Multi-Modal Time-Series Forecasting Models (MM-TSFM)<br class="wide"> for Robustness Through a Causal Lens</h1>
+  <p class="authors">
+    <span>Kausik Lakkaraju<sup>1</sup></span>
+    <span><a class="me" href="../index.html">Rachneet Kaur</a><sup>2</sup></span>
+    <span>Zhen Zeng<sup>2</sup></span>
+    <span>Parisa Zehtabi<sup>3</sup></span>
+    <span>Sunandita Patra<sup>2</sup></span>
+    <span>Biplav Srivastava<sup>1</sup></span>
+    <span>Marco Valtorta<sup>1</sup></span>
+  </p>
+  <p class="affil"><sup>1</sup>University of South Carolina &nbsp;&nbsp; <sup>2</sup>J.P. Morgan AI Research, USA &nbsp;&nbsp; <sup>3</sup>J.P. Morgan AI Research, UK</p>
+  <div class="pubvenue">
+    <div>Preprint, under review, 2024</div>
+  </div>
+  <div class="btns">
+    <a class="btn" href="https://arxiv.org/abs/2406.12908" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>arXiv</a>
+    <a class="btn" href="#bibtex" id="bibbtn" aria-expanded="false" aria-controls="bibpop"><svg viewBox="0 0 24 24"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"/></svg>BibTeX</a>
+  </div>
+  <div class="bibpop" id="bibpop" hidden><div class="bib"><button class="copy" type="button">Copy</button><code></code></div></div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div class="t">Contents</div>
+    <a href="#abstract">Abstract</a>
+    <a href="#contributions">Contributions</a>
+    <a href="#method">Method</a>
+    <a class="sub" href="#perturbations">Five ways to disturb the input</a>
+    <a class="sub" href="#causal">A causal view</a>
+    <a class="sub" href="#ratings">From predictions to ratings</a>
+    <a class="sub" href="#data">Models and data</a>
+    <a href="#results">Results</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+
+  <main>
+    <figure class="overview"><img src="mmtsfm2024/fig2.jpg" alt="Workflow: stock data becomes a spectrogram and intensity stripe, perturbed along different paths, then fed to ViT-num-spec to make predictions" loading="eager">
+        <figcaption><b>Fig. 2. From data to predictions.</b> Stock prices are <mark>disturbed in different ways</mark> before reaching the forecasting model: semantic (blue), composite (green) and input-specific (red) changes. The predictions are then rated.</figcaption></figure>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p class="abstract">AI systems are notorious for their fragility, e.g., minor input changes can potentially cause major output swings. When such systems are deployed in critical areas like finance, the consequences of their uncertain behavior could be severe. In this paper, we focus on multi-modal time-series forecasting in which imprecision due to noisy or incorrect data can lead to erroneous predictions, impacting stakeholders, such as analysts, investors, and traders. Recently, it has been shown that beyond numeric data, its graphical transformations can be used with advanced visual models to get better performance. In this context, we introduce a <mark>rating methodology to assess the robustness of Multi-Modal Time-Series Forecasting Models (MM-TSFM) through causal analysis</mark> which helps us understand and quantify the isolated impact of various attributes on the forecasting accuracy of MM-TSFM. We test these systems across three different settings: in the presence of <mark>noisy data</mark>, with <mark>erroneous data</mark>, and in conjunction with <mark>another AI system that may exhibit bias</mark>. We apply our novel rating method on a variety of numeric and multi-modal forecasting models in a large experimental setup (six input settings of control and perturbations, ten data distributions, time series from six leading stocks in three industries over a year of data, and five time-series forecasters) to draw insights on robust forecasting models and the context of their strengths. Within the scope of our study, our main result is that <mark>multi-modal (numeric+visual) forecasting</mark>, which was found to be more accurate than just numeric forecasting in previous studies, <mark>can also be more robust, in diverse settings</mark>. Our work will help different stakeholders of time series forecasting understand the models&rsquo; behaviors along trust (robustness) and accuracy dimensions to select an appropriate model for forecasting using our rating method leading to improved and inclusive decision-making.</p>
+    </section>
+
+    <section id="contributions">
+      <h2>Core contributions</h2>
+      <ul class="contrib">
+        <li><b><span class="k">1</span>Ratings from causal analysis</b>Separates the real effect of a disturbed input from bias tied to the company or industry.</li>
+        <li><b><span class="k">2</span>Three kinds of disturbance</b>Semantic, input-specific and composite changes, adapted to multi-modal forecasting.</li>
+        <li><b><span class="k">3</span>Two new metrics</b>APE measures how much a disturbance moves the error; PIE % measures confounding bias.</li>
+        <li><b><span class="k">4</span>No access needed</b>Models are rated from the outside, without their training data.</li>
+        <li><b><span class="k">5</span>What hurts most</b>Semantic changes, such as a price dropping to zero, are the most disruptive.</li>
+        <li><b><span class="k">6</span>Multi-modal is sturdier</b>Forecasting from numbers and images together held up better than numbers alone.</li>
+      </ul>
+    </section>
+
+    <section id="method">
+      <h2>Method</h2>
+
+      <h3 id="perturbations"><span class="n">1</span>Five ways to disturb the input</h3>
+      <ul class="tight">
+        <li><mark>Semantic:</mark> every 80th price drops to zero (P1) or is halved (P2), like a data-entry error or a stock split.</li>
+        <li><mark>Input-specific:</mark> one pixel of the input image turns black (P3), or the image&rsquo;s color saturation goes up ten-fold (P4).</li>
+        <li><mark>Composite:</mark> the strip of raw values is replaced by the output of another AI system that reads sentiment from the price chart (P5).</li>
+      </ul>
+      <figure><img src="mmtsfm2024/fig3.jpg" alt="An unperturbed spectrogram and its five perturbed versions, with difference images above in red" loading="lazy">
+        <figcaption><b>Fig. 3.</b> The same input before and after each change. The top row shows <mark>what changed, in red</mark>; the single-pixel change is circled.</figcaption></figure>
+
+      <h3 id="causal"><span class="n">2</span>A causal view</h3>
+      <div class="side-fig">
+        <figure><img src="mmtsfm2024/fig1.jpg" alt="Causal diagram linking a sensitive attribute, a perturbation and the forecasting error" loading="lazy">
+        <figcaption><b>Fig. 1.</b> The causal diagram behind the ratings.</figcaption></figure>
+        <div>
+          <p>A model might fail because its input was disturbed, or because of <mark>which company or industry</mark> it was looking at. Comparing averages mixes the two.</p>
+          <p>We draw these links as a causal diagram and use <mark>propensity score matching</mark> to compare like with like, so the effect of the disturbance stands on its own.</p>
+        </div>
+      </div>
+
+      <h3 id="ratings"><span class="n">3</span>From predictions to ratings</h3>
+      <div class="side-fig">
+        <figure><img src="mmtsfm2024/fig4.jpg" alt="Flowchart from checking for sensitive attributes to computing WRS, APE and PIE scores and final ratings" loading="lazy">
+        <figcaption><b>Fig. 4.</b> From predictions to ratings.</figcaption></figure>
+        <div>
+          <p>Each model gets three scores, based on its worst-case error:</p>
+          <ul class="tight">
+            <li><mark>WRS:</mark> do errors differ between companies or industries?</li>
+            <li><mark>APE:</mark> how much does the disturbance change the error?</li>
+            <li><mark>PIE %:</mark> how much of that comes from confounding?</li>
+          </ul>
+          <p>Models are ranked on each score and grouped into <mark>rating levels 1 to 3</mark>, where lower is better.</p>
+        </div>
+      </div>
+
+      <h3 id="data"><span class="n">4</span>Models and data</h3>
+      <p>We rate two versions of <a href="PIXELS2023.html">ViT-num-spec</a>, our spectrogram-based vision transformer, one trained on pre-COVID data and one on data from during the pandemic. We compare them with <mark>ARIMA</mark> and two extreme baselines, one random and one deliberately biased. The test data is a year of daily prices for <mark>Meta, Google, Pfizer, Merck, Wells Fargo and Citigroup</mark>: 80 days in, 20 days out.</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <ul class="takeaways">
+        <li><mark>More robust to bad data:</mark> when prices are zeroed or halved, ViT-num-spec (pre-COVID) has about 60% lower error (MASE) and almost 30% lower confounding bias than ARIMA.</li>
+        <li><mark>Semantic changes hurt most;</mark> changing a single pixel or the color saturation barely affects accuracy.</li>
+        <li><mark>Recent data helps:</mark> the version trained on a smaller but more recent dataset copes better when paired with the sentiment system.</li>
+        <li><mark>Industry matters more than company:</mark> errors differ more between industries than between companies in the same one.</li>
+      </ul>
+      <table class="res">
+        <thead><tr><th>Input</th><th>ViT-num-spec<small>pre-COVID</small></th><th>ViT-num-spec<small>during COVID</small></th><th>ARIMA<small>numbers only</small></th></tr></thead>
+        <tbody>
+          <tr><td>Unchanged</td><td class="num"><b>3.68</b></td><td class="num">3.89</td><td class="num">3.79</td></tr>
+          <tr><td>Price drops to zero (P1)</td><td class="num"><b>5.30</b></td><td class="num">11.18</td><td class="num">18.36</td></tr>
+          <tr><td>Price halved (P2)</td><td class="num"><b>4.24</b></td><td class="num">6.16</td><td class="num">8.24</td></tr>
+          <tr><td>Single pixel (P3)</td><td class="num"><b>3.68</b></td><td class="num">3.89</td><td class="num">n/a</td></tr>
+          <tr><td>Saturation (P4)</td><td class="num"><b>3.67</b></td><td class="num">3.90</td><td class="num">n/a</td></tr>
+          <tr><td>Sentiment system (P5)</td><td class="num">8.26</td><td class="num"><b>3.93</b></td><td class="num">n/a</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:14px;color:var(--muted)">Average forecasting error (MASE, lower is better). P3 to P5 change the image, so they don&rsquo;t apply to ARIMA. The random and biased baselines score above 86 throughout. From Tables 2 and 3 of the paper.</p>
+      <p>A follow-up paper, <a href="CAUSALRATING2025.html">Creating a Causally Grounded Rating Method&hellip;</a>, applies this approach to foundation models and tests the ratings with users.</p>
+    </section>
+
+    <section id="bibtex">
+      <h2>BibTeX</h2>
+      <div class="bib"><button class="copy" type="button">Copy</button><code id="bibtext">@article{lakkaraju2024rating,
+  title   = {Rating Multi-Modal Time-Series Forecasting Models
+             (MM-TSFM) for Robustness Through a Causal Lens},
+  author  = {Lakkaraju, Kausik and Kaur, Rachneet and Zeng, Zhen
+             and Zehtabi, Parisa and Patra, Sunandita
+             and Srivastava, Biplav and Valtorta, Marco},
+  journal = {arXiv preprint arXiv:2406.12908},
+  year    = {2024}
+}</code></div>
+    </section>
+  </main>
+</div>
+
+<footer><a href="../index.html">Home</a> &middot; <a href="../publications.html">All publications</a><br><span style="font-size:12px">Figures from the paper. Page design inspired by <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.</span></footer>
+
+<script>
+/* copy BibTeX (both the pop-up panel and the BibTeX section) */
+var bibText = document.getElementById("bibtext").textContent;
+document.querySelector("#bibpop code").textContent = bibText;
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(bibText).then(function () {
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+});
+/* the BibTeX button opens the citation right under the buttons instead of jumping to the bottom */
+(function () {
+  var btn = document.getElementById("bibbtn"), pop = document.getElementById("bibpop");
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    var open = pop.hidden; pop.hidden = !open; btn.setAttribute("aria-expanded", open);
+  });
+})();
+/* highlight the section in view in the contents */
+(function () {
+  var links = [].slice.call(document.querySelectorAll(".toc a"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function f() {
+    var y = window.scrollY + 120, i = 0;
+    secs.forEach(function (s, k) { if (s && s.offsetTop <= y) i = k; });
+    links.forEach(function (a, k) { a.classList.toggle("on", k === i); });
+  }
+  window.addEventListener("scroll", f, { passive: true }); f();
+})();
+</script>
+</body>
+</html>
